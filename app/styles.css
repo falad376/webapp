@@ -44,6 +44,10 @@ input {
   font: inherit;
 }
 
+select {
+  font: inherit;
+}
+
 a {
   color: inherit;
   text-decoration: none;
@@ -54,6 +58,10 @@ a {
   width: min(1120px, 100%);
   margin: 0 auto;
   padding: 24px;
+}
+
+.animated-page {
+  animation: fadeUp 420ms ease both;
 }
 
 .app-header,
@@ -93,7 +101,11 @@ a {
 
 .icon-button,
 .ghost-button,
-.reader-bookmark {
+.reader-bookmark,
+.soft-button,
+.primary-button,
+.danger-button,
+.admin-link {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -104,6 +116,193 @@ a {
   background: var(--surface);
   color: var(--text);
   cursor: pointer;
+  transition: transform 160ms ease, border-color 160ms ease, background 160ms ease;
+}
+
+.icon-button:hover,
+.ghost-button:hover,
+.reader-bookmark:hover,
+.soft-button:hover,
+.primary-button:hover,
+.danger-button:hover,
+.admin-link:hover,
+.class-card:hover,
+.subject-row:hover,
+.book-row:hover,
+.continue-card:hover {
+  transform: translateY(-2px);
+}
+
+.primary-button {
+  border: 0;
+  background: var(--accent);
+  color: white;
+  font-weight: 800;
+}
+
+.danger-button {
+  border-color: #f2b8b8;
+  color: #bd3535;
+}
+
+.soft-button {
+  margin-bottom: 12px;
+  padding: 0 14px;
+}
+
+.header-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.auth-shell {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  padding: 20px;
+  background:
+    radial-gradient(circle at 20% 18%, color-mix(in srgb, var(--accent) 18%, transparent), transparent 28%),
+    radial-gradient(circle at 85% 8%, color-mix(in srgb, var(--gold) 18%, transparent), transparent 24%),
+    var(--bg);
+}
+
+.auth-card {
+  width: min(460px, 100%);
+  padding: 28px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--surface) 94%, transparent);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(12px);
+}
+
+.auth-card h1 {
+  margin: 12px 0 8px;
+  font-size: clamp(2rem, 7vw, 3rem);
+  line-height: 1;
+}
+
+.auth-card p {
+  margin: 0 0 20px;
+  color: var(--muted);
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--accent-strong);
+  font-size: 0.84rem;
+  font-weight: 800;
+}
+
+.auth-form,
+.admin-form {
+  display: grid;
+  gap: 11px;
+}
+
+.auth-form input,
+.admin-form input,
+.admin-form select {
+  width: 100%;
+  min-height: 46px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  padding: 0 13px;
+  outline: 0;
+}
+
+.auth-form input:focus,
+.admin-form input:focus,
+.admin-form select:focus,
+.search-panel:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent);
+}
+
+.auth-form .primary-button,
+.admin-form .primary-button {
+  min-height: 48px;
+}
+
+.social-grid {
+  display: grid;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.social-grid button,
+.switch-auth {
+  min-height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface-soft);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.switch-auth {
+  width: 100%;
+  margin-top: 14px;
+}
+
+.hero-strip {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 16px;
+  margin: 18px 0;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--surface) 92%, var(--accent)), var(--surface));
+  box-shadow: var(--shadow);
+}
+
+.hero-strip h2 {
+  margin: 7px 0 6px;
+  font-size: clamp(1.3rem, 4vw, 2rem);
+}
+
+.hero-strip p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.admin-link {
+  padding: 0 14px;
+  background: var(--accent);
+  color: white;
+}
+
+.profile-panel {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 12px;
+  align-items: center;
+  margin: 18px 0;
+}
+
+.profile-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+.profile-card h2,
+.profile-card p {
+  margin: 0;
+}
+
+.profile-card p {
+  color: var(--muted);
 }
 
 .icon-button {
@@ -185,12 +384,20 @@ a {
 .class-card,
 .subject-row,
 .book-row,
-.continue-card {
+.continue-card,
+.stat-card,
+.admin-form,
+.admin-table,
+.empty-state {
   border: 1px solid var(--line);
   border-radius: 8px;
   background: var(--surface);
   color: var(--text);
   box-shadow: 0 8px 22px rgba(25, 36, 30, 0.05);
+}
+
+.slide-card {
+  animation: slideCard 360ms ease both;
 }
 
 .class-card {
@@ -213,6 +420,11 @@ a {
 .class-card small {
   grid-column: 2;
   color: var(--muted);
+}
+
+.class-card.selected {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--surface) 80%, var(--accent));
 }
 
 .subject-list,
@@ -321,6 +533,81 @@ a {
   margin: 0;
 }
 
+.empty-state {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px;
+  color: var(--muted);
+}
+
+.empty-state p {
+  margin: 0;
+}
+
+.admin-shell {
+  width: min(1180px, 100%);
+}
+
+.admin-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 20px 0;
+}
+
+.stat-card {
+  display: grid;
+  gap: 6px;
+  padding: 16px;
+}
+
+.stat-card span {
+  color: var(--muted);
+}
+
+.stat-card strong {
+  font-size: 1.45rem;
+}
+
+.admin-grid {
+  display: grid;
+  grid-template-columns: minmax(280px, 380px) 1fr;
+  gap: 14px;
+}
+
+.admin-form,
+.admin-table {
+  padding: 16px;
+}
+
+.admin-form h2,
+.admin-table h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 14px;
+}
+
+.admin-book-row {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.admin-book-row strong,
+.admin-book-row small {
+  display: block;
+}
+
+.admin-book-row small,
+.admin-book-row span {
+  color: var(--muted);
+}
+
 .reader-shell {
   min-height: 100vh;
 }
@@ -409,6 +696,28 @@ a {
   }
 }
 
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideCard {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 @media (max-width: 640px) {
   .app-shell,
   .reader-shell {
@@ -460,5 +769,20 @@ a {
 
   .reader-bookmark {
     grid-column: 1 / -1;
+  }
+
+  .hero-strip,
+  .profile-panel,
+  .admin-grid,
+  .admin-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-book-row {
+    grid-template-columns: 1fr auto;
+  }
+
+  .admin-book-row span {
+    grid-column: 1;
   }
 }

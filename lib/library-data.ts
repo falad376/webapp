@@ -24,8 +24,8 @@ export type Book = {
 
 const primaryClasses = ["1aad", "2aad", "3aad", "4aad", "5aad", "6aad", "7aad", "8aad"];
 const secondaryClasses = ["Form 1", "Form 2", "Form 3", "Form 4"];
-const primarySubjects = ["Somali", "English", "Mathematics", "Science", "Islamic Studies"];
-const secondarySubjects = ["Mathematics", "Physics", "Chemistry", "Biology", "English", "Geography", "History"];
+export const primarySubjects = ["Somali", "English", "Mathematics", "Science", "Islamic Studies"];
+export const secondarySubjects = ["Mathematics", "Physics", "Chemistry", "Biology", "English", "Geography", "History"];
 
 const storageBase = process.env.NEXT_PUBLIC_BOOK_STORAGE_URL || "https://cdn.example-school-library.org/books";
 
@@ -100,4 +100,12 @@ export const allBooks = libraryClasses.flatMap((classLevel) =>
 
 export function getBookById(bookId: string) {
   return allBooks.find((book) => book.id === bookId);
+}
+
+export function getClassById(classId: string) {
+  return libraryClasses.find((classLevel) => classLevel.id === classId);
+}
+
+export function getSubjectsForClass(className: string) {
+  return className.toLowerCase().startsWith("form") ? secondarySubjects : primarySubjects;
 }
